@@ -20,13 +20,11 @@ const ImageReveal = ({ src, alt, index }: ImageRevealProps) => {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: '-100px' });
 
-  // Parallax effect
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end start'],
   });
 
-  // Different parallax speeds for odd/even images
   const y = useTransform(
     scrollYProgress,
     [0, 1],
@@ -41,7 +39,6 @@ const ImageReveal = ({ src, alt, index }: ImageRevealProps) => {
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
       transition={{ duration: 0.6, delay: 0.1 }}
     >
-      {/* Overlay that scales down to reveal image */}
       <motion.div
         className="absolute inset-0 bg-[#e3e4d8] z-10 origin-bottom"
         initial={{ scaleY: 1 }}
@@ -53,7 +50,6 @@ const ImageReveal = ({ src, alt, index }: ImageRevealProps) => {
         }}
       />
 
-      {/* Parallax image container */}
       <motion.div className="relative w-full h-[120%] -top-[10%]" style={{ y }}>
         <Image
           src={src}
@@ -93,7 +89,6 @@ const Page = () => {
           ))}
         </div>
 
-        {/* Optional: Add some extra space at the bottom */}
         <div className="h-[30vh]" />
       </div>
     </>
